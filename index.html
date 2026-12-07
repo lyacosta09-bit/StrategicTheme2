@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Theme 2 Station · AI as a Cognitive Partner</title>
+<meta name="description" content="Interactive PD station for MCS Strategic Theme 2, Objectives 1 and 2.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html{-webkit-text-size-adjust:100%}
+
+/* VOICE work, a staff PD station people use on their phones
+   IDEA a station card: read the plan, test yourself, add your voice, see the wall
+   PICTURE the grade-band staircase of AI use, then the live input wall with counts per commitment
+   COLOUR black and white, one mint field (#b8f5d0), mint as ink at night
+   TYPE Space Grotesk 700 + Inter
+   LAYOUT title band, step tabs, then each step fills the width; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d0c);--ink:light-dark(#0b0b0c,#eef3f0);--mut:light-dark(#5a605d,#9aa6a0);--line:light-dark(#e3e6e4,#25302b);--mint:light-dark(#b8f5d0,#123a26);--mintink:light-dark(#0b3a22,#b8f5d0);--soft:light-dark(#f4f6f5,#141917);--accent:light-dark(#0a8f55,#6fe3a5);--warn:light-dark(#a3420c,#ffb38a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}
+h2{font-size:clamp(24px,3vw,32px);font-weight:700;margin-bottom:12px}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 12px}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--mint);color:var(--mintink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem)}
+.top .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.lede{font-size:18px;max-width:60ch;margin-top:14px}
+.meta{font-size:14px;margin-top:10px;opacity:.85}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.three div{border-top:2px solid currentColor;padding-top:8px}
+.three .num{font-size:clamp(28px,3.6vw,40px);font-weight:700}
+.three span{display:block;font-size:13.5px;line-height:1.35}
+nav.steps{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav.steps .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.steps a{flex:none;display:flex;align-items:center;gap:8px;padding:14px 12px;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px;border-bottom:3px solid transparent;min-height:48px}
+nav.steps a b{font-family:"Space Grotesk";display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;font-size:13px}
+nav.steps a[aria-current=page]{color:var(--ink);border-color:var(--accent)}
+nav.steps a[aria-current=page] b{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav.steps .fac{margin-left:auto}
+section[data-view]{display:none}
+section[data-view].on{display:block}
+.intro{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline;margin-bottom:18px}
+.timer{font-size:14px;color:var(--mut);white-space:nowrap}
+/* staircase */
+.stair{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end}
+.col{display:flex;flex-direction:column;gap:8px}
+.col .bar{background:var(--mint);color:var(--mintink);border-radius:4px 4px 0 0;padding:12px;display:flex;flex-direction:column;justify-content:flex-end}
+.col .bar .num{font-size:clamp(22px,2.6vw,30px);font-weight:700}
+.col .bar small{font-size:13px;font-weight:600}
+.col .bar.none{background:repeating-linear-gradient(135deg,var(--soft) 0 8px,transparent 8px 14px);color:var(--ink);border:1px dashed var(--line)}
+.col dl{margin:0;font-size:14px;line-height:1.4}
+.col dt{font-weight:600;color:var(--mut);font-size:13px;margin-top:6px}
+.col dd{margin:0}
+.note{font-size:14px;color:var(--mut)}
+/* commitments */
+.objs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:8px}
+.obj h3{margin-bottom:4px}
+.obj>p{color:var(--mut);font-size:15px}
+.cm{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--bg)}
+.cm summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start}
+.cm summary::-webkit-details-marker{display:none}
+.cm .id{font-family:"Space Grotesk";font-weight:700;background:var(--ink);color:var(--bg);border-radius:6px;padding:2px 7px;font-size:14px}
+.cm .t{font-weight:600}
+.cm .o{display:block;font-size:13.5px;color:var(--mut);font-weight:400}
+.cm .plus{font-size:22px;line-height:1;color:var(--mut);transition:transform .2s}
+.cm[open] .plus{transform:rotate(45deg)}
+.cm .body{padding:0 16px 16px}
+.yrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 12px}
+.yrs div{background:var(--soft);border-radius:8px;padding:10px;font-size:14px;line-height:1.4}
+.yrs b{display:block;font-size:13px;color:var(--accent);margin-bottom:4px}
+.cm .ask{font-size:14.5px;border-left:3px solid var(--accent);padding-left:10px;margin-bottom:12px}
+.btn{font:600 15px Inter,sans-serif;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{opacity:.88}.btn:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+/* engine + timeline */
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.engine li{margin-bottom:8px}
+.engine{padding-left:20px;margin:0}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px solid var(--line)}
+.tl b{font-family:"Space Grotesk";white-space:nowrap;min-width:5.5em}
+/* DL bars */
+.dl .row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:6px 0;font-size:14.5px}
+.dl .track{position:relative;height:22px;background:var(--soft);border-radius:3px}
+.dl .fill{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:3px}
+.dl .fill.lo{background:var(--warn)}
+.dl .goal{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--accent)}
+.dl .v{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+/* check */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.q{border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.q p{font-size:17px;font-weight:500;margin:0}
+.q .ch{display:flex;gap:8px;flex-wrap:wrap}
+.q .ans{font-size:14.5px;background:var(--soft);border-radius:8px;padding:12px}
+.q .ans strong{display:block;margin-bottom:2px}
+.q.right .ans strong{color:var(--accent)}.q.wrong .ans strong{color:var(--warn)}
+.score{font-family:"Space Grotesk";font-weight:700;font-size:20px}
+/* form */
+.form{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+select,textarea,input[type=text]{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+textarea{min-height:120px;resize:vertical}
+.kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kinds label{margin:0;font-weight:500;display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;font-size:14.5px;line-height:1.35}
+.kinds input{margin-top:3px;accent-color:var(--accent)}
+.kinds label:has(input:checked){border-color:var(--ink);background:var(--soft)}
+.kinds small{display:block;color:var(--mut);font-size:13px}
+.prompts{background:var(--soft);border-radius:12px;padding:20px}
+.prompts ul{padding-left:20px;margin:8px 0 0}
+.prompts li{margin-bottom:8px;font-size:15px}
+.status{font-size:14.5px;margin-top:10px;min-height:1.5em}
+.status.ok{color:var(--accent)}.status.err{color:var(--warn)}
+/* wall */
+.wallhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;margin-bottom:20px}
+.counts .row{display:grid;grid-template-columns:3.2em minmax(0,1fr) 2.6em;gap:10px;align-items:center;font-size:14.5px;margin:5px 0;cursor:pointer;background:none;border:0;padding:2px 0;color:inherit;width:100%;text-align:left;font-family:inherit}
+.counts .row .id{font-family:"Space Grotesk";font-weight:700}
+.counts .track{height:20px;background:var(--soft);border-radius:3px;display:flex;overflow:hidden}
+.counts .seg{height:100%}
+.counts .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--mut);margin-top:10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.k-contribute{background:var(--accent)}.k-concern{background:var(--warn)}.k-missing{background:var(--ink)}.k-question{background:var(--mut)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{font:500 14px Inter,sans-serif;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:7px 12px;min-height:38px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.posts{columns:3 300px;column-gap:14px}
+.post{break-inside:avoid;border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px;border-top:4px solid var(--mut)}
+.post.kc-contribute{border-top-color:var(--accent)}.post.kc-concern{border-top-color:var(--warn)}.post.kc-missing{border-top-color:var(--ink)}
+.post .h{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut);margin-bottom:6px}
+.post .tx{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15.5px}
+.post .f{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--mut)}
+.vote{font:600 14px Inter,sans-serif;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:6px 12px;min-height:36px;cursor:pointer;white-space:nowrap}
+.vote[aria-pressed=true]{background:var(--mint);color:var(--mintink);border-color:var(--mintink)}
+.del{background:none;border:0;color:var(--mut);font:13px Inter;cursor:pointer;text-decoration:underline;padding:6px}
+.empty{border:1.5px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--mut)}
+/* facilitator */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:13.5px;color:var(--mut);font-weight:600}
+td:first-child{white-space:nowrap;font-family:"Space Grotesk";font-weight:700}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.fgrid ul{padding-left:20px;margin:6px 0 0;font-size:15px}
+.fgrid li{margin-bottom:6px}
+footer{border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+@media(max-width:900px){.top .grid,.objs,.split,.form,.wallhead,.fgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.stair{grid-template-columns:repeat(2,minmax(0,1fr))}.yrs{grid-template-columns:minmax(0,1fr)}.kinds{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}.three div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;align-items:baseline}nav.steps a{padding:12px 5px;font-size:14px;gap:6px}nav.steps a b{display:none}nav.steps a{padding:12px 8px}.meta{display:none}nav.steps a .lbl2{display:none}table{font-size:13.5px}th,td{padding:8px 6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap grid">
+    <div>
+      <h1>AI as a Cognitive Partner</h1>
+      <p class="lede">By June 2029, a student in Grades 6 to 12 can explain when AI is a thinking partner and when it is a shortcut, and can show which one they used. Younger students keep learning in the labs without generative AI. Middle schoolers who were behind in math and ELA catch up.</p>
+      <p class="meta">Strategic Theme 2 · Objectives 1 and 2 · School Improvement Plan 2026 to 2029 · Mindful Community School</p>
+    </div>
+    <div class="three" aria-label="Three numbers that should move by June 2029">
+      <div><span class="num">3.0+</span><span>ELEOT Digital Learning in every division, none below</span></div>
+      <div><span class="num">+10</span><span>points in growth for the lowest MAP subgroup, Grades 6 to 8</span></div>
+      <div><span class="num">80%</span><span>of students citing their AI use</span></div>
+    </div>
+  </div>
+</header>
+
+<div id="demo" class="band" hidden style="background:#fff4c2;color:#3a2a00;padding-block:10px;font-size:14px"><div class="wrap">Demo mode: posts are saved on this device only. Add a Firebase config (see README) so everyone shares one live wall.</div></div>
+<nav class="steps" aria-label="Station steps">
+  <div class="wrap">
+    <a href="#explore" data-go="explore"><b>1</b><span>Explore<span class="lbl2"> the plan</span></span></a>
+    <a href="#check" data-go="check"><b>2</b><span>Check<span class="lbl2"> yourself</span></span></a>
+    <a href="#contribute" data-go="contribute"><b>3</b>Contribute</a>
+    <a href="#wall" data-go="wall"><b>4</b><span>Wall <span id="navcount"></span></span></a>
+    <a href="#facilitator" data-go="facilitator" class="fac">Guide</a>
+  </div>
+</nav>
+
+<main>
+<!-- EXPLORE -->
+<section data-view="explore">
+  <div class="band"><div class="wrap">
+    <div class="intro"><h2>What AI looks like at each grade band</h2><span class="timer">About 12 minutes for step 1</span></div>
+    <div class="stair" id="stair"></div>
+    <p class="note" style="margin-top:12px">Two kinds of AI: <strong>adaptive lab software</strong> (such as SuccessMaker, which adjusts to each student) and <strong>generative AI</strong> (tools that write, answer or create). The plan treats them differently.</p>
+  </div></div>
+
+  <div class="band" style="padding-top:0"><div class="wrap">
+    <h2>Two objectives, eight commitments</h2>
+    <p class="note">The original 23 activities became 8 commitments, each with one named owner. Open a card to see Years 1 to 3, then add your input on it.</p>
+    <div class="objs" id="objs"></div>
+  </div></div>
+
+  <div class="band" style="background:var(--soft)"><div class="wrap split">
+    <div>
+      <h2>No new routine for teachers</h2>
+      <p>Theme 2 rides the Theme 1 cycle. It adds content to what already exists:</p>
+      <ul class="engine">
+        <li><strong>Design Lab:</strong> each redesigned unit gets one AI-human co-creation task.</li>
+        <li><strong>Look-for visits:</strong> one rotating look-for asks whether the student thinks with AI or defers to it.</li>
+        <li><strong>Reflection log:</strong> an AI-use field (where AI helped, what I decided, what I would change).</li>
+        <li><strong>Survey and ELEOT:</strong> curiosity, challenge and AI-as-partner questions join the annual student survey; Digital Learning is read from the same ELEOT windows.</li>
+      </ul>
+      <h3 style="margin-top:24px">Where the biggest gap is</h3>
+      <p class="note" style="margin-top:4px">ELEOT Digital Learning averages, 2022 to 2025. The green line marks the 3.0 floor for June 2029.</p>
+      <div class="dl" id="dl"></div>
+      <p class="note">The lowest scores are in divisions where students do not use generative AI, so the targets there rely on non-AI digital problem-solving tasks.</p>
+    </div>
+    <div>
+      <h2>Year 1 milestones</h2>
+      <ol class="tl" id="tl"></ol>
+    </div>
+  </div></div>
+</section>
+
+<!-- CHECK -->
+<section data-view="check">
+  <div class="band"><div class="wrap">
+    <div class="intro"><h2>Allowed under the plan?</h2><span class="timer">About 5 minutes · <span class="score" id="score">0 of 6</span></span></div>
+    <p class="note">Pick an answer for each situation. Talk about any that surprise your table. Answers stay on your device.</p>
+    <div class="cards" id="quiz"></div>
+  </div></div>
+</section>
+
+<!-- CONTRIBUTE -->
+<section data-view="contribute">
+  <div class="band"><div class="wrap">
+    <div class="intro"><h2>From where you sit, what can you add?</h2><span class="timer">About 12 minutes</span></div>
+    <div class="form">
+      <form id="f" novalidate>
+        <label for="f-c">Which commitment is this about?</label>
+        <select id="f-c"></select>
+        <label id="kl">What kind of input?</label>
+        <div class="kinds" role="radiogroup" aria-labelledby="kl" id="kinds"></div>
+        <label for="f-t">Your input</label>
+        <textarea id="f-t" maxlength="800" placeholder="Be specific: what would you do, notice or need?"></textarea>
+        <label for="f-r">Your role</label>
+        <select id="f-r"></select>
+        <label for="f-n">Name <span style="font-weight:400;color:var(--mut)">(optional)</span></label>
+        <input type="text" id="f-n" maxlength="60" autocomplete="name">
+        <p class="note" style="margin-top:8px">All staff at this session can read what you post.</p>
+        <button class="btn" type="submit" id="f-s" style="margin-top:6px">Post to the wall</button>
+        <div class="status" id="f-st" role="status"></div>
+      </form>
+      <aside class="prompts">
+        <h3>Prompts by role</h3>
+        <ul id="prompts"></ul>
+        <p class="note" style="margin-top:14px">Aim for at least one <strong>contribution</strong> and one <strong>concern or missing task</strong> before you move to the wall.</p>
+      </aside>
+    </div>
+  </div></div>
+</section>
+
+<!-- WALL -->
+<section data-view="wall">
+  <div class="band"><div class="wrap">
+    <div class="intro"><h2>What staff are saying</h2><span class="timer">About 8 minutes · <span id="dotsleft"></span></span></div>
+    <div class="wallhead">
+      <div>
+        <p class="note" style="margin:0 0 6px">Posts per commitment. Tap a row to filter.</p>
+        <div class="counts" id="counts"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div>
+        <p class="note" style="margin:0 0 6px">Read others' posts and give up to <strong>three</strong> +1s to the ones the plan most needs to act on.</p>
+        <div class="chips" id="kchips"></div>
+        <div class="chips">
+          <button class="chip" data-sort="top" aria-pressed="true">Most +1s</button>
+          <button class="chip" data-sort="new" aria-pressed="false">Newest</button>
+        </div>
+        <div class="status" id="w-st" role="status"></div>
+      </div>
+    </div>
+    <div class="posts" id="posts"></div>
+  </div></div>
+</section>
+
+<!-- FACILITATOR -->
+<section data-view="facilitator">
+  <div class="band"><div class="wrap">
+    <div class="intro"><h2>Facilitator guide: a 40-minute station</h2><button class="btn ghost" id="exp">Download all input (CSV)</button></div>
+    <p>This station is the model for every objective. Each group arrives, works through the four steps on their own devices, and leaves its input on a live wall that persists across rotations, so later groups build on earlier ones.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Time</th><th>Step</th><th>What staff do</th><th>What you do</th></tr></thead>
+      <tbody>
+        <tr><td>0–3</td><td>Arrive</td><td>Scan the QR code and open step 1.</td><td>Frame the goal in one sentence: partner, not shortcut. Point out that Theme 2 adds no new routine.</td></tr>
+        <tr><td>3–15</td><td>1 Explore</td><td>Table jigsaw: each person opens one commitment card (1.1 to 2.4), then explains it to the table in 30 seconds.</td><td>Make sure all eight cards are covered. Ask: “Which one touches your day most?”</td></tr>
+        <tr><td>15–20</td><td>2 Check</td><td>Answer the six situations; discuss the surprises.</td><td>Clarify the K to 5 rule and Option B for Level UP. These are the most misread points.</td></tr>
+        <tr><td>20–32</td><td>3 Contribute</td><td>Post at least one contribution and one concern or missing task.</td><td>Nudge toward specifics: “What would you do in week one?” Help anyone without a device type in yours.</td></tr>
+        <tr><td>32–40</td><td>4 Wall</td><td>Read the wall, give three +1s, and agree one table takeaway.</td><td>Read the top three posts aloud. Note any concern that needs an owner's reply.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="fgrid">
+      <div>
+        <h3>Before the day</h3>
+        <ul>
+          <li>Share the page with all staff so they can post, then print a QR code of the share link for each table.</li>
+          <li>Ask each commitment owner to be at the station or to answer the wall within a week.</li>
+          <li>Test the page on a phone and one shared tablet per table for staff without a device.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>After the day</h3>
+        <ul>
+          <li>Download the CSV above, or ask Claude to read and summarise the wall by commitment.</li>
+          <li>Send each owner the posts on their commitment, sorted by +1s.</li>
+          <li>Close the loop at the next staff meeting: what changes because of the input.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Reuse for other objectives</h3>
+        <ul>
+          <li>Swap the header line, the three numbers and the grade-band picture for that theme's own.</li>
+          <li>Replace the eight commitment cards and the Year 1 milestones.</li>
+          <li>Write six new “allowed?” situations from that theme's most misread rules.</li>
+          <li>Keep steps 3 and 4 as they are, so every station's input lands in the same format.</li>
+        </ul>
+      </div>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">Source: Strategic Theme 2 Revised 3-Year Plan (Objectives 1 and 2), updated October 20, 2026. Targets marked proposed are provisional until baselines are set.</div></footer>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+
+const BANDS=[
+ {g:'K–5',lvl:0,head:'No generative AI',gen:'Not used by students; teacher demonstrations only',ad:'Continues in the labs',t:'Allowed, per the tool list'},
+ {g:'6–7',lvl:1,head:'Awareness',gen:'AI awareness and questioning; no generative AI practice in the lab',ad:'Continues in the labs',t:'Allowed, per the tool list'},
+ {g:'8',lvl:2,head:'Helper and tool',gen:'Critique and iteration; Level UP Stations 9 to 21; the CS AI/ML unit in Quarter 4',ad:'Level UP labs, from the Grade 8 decision',t:'Allowed, per the tool list'},
+ {g:'9–12',lvl:3,head:'Partner',gen:'Analysis, creation, research and ethical decisions with approved tools under teacher supervision',ad:'Not applicable',t:'Allowed, per the tool list'}];
+$('#stair').innerHTML=BANDS.map(b=>`<div class="col"><div class="bar ${b.lvl?'':'none'}" style="min-height:${72+b.lvl*36}px"><small>Grades</small><span class="num">${b.g}</span><small>${b.head}</small></div><dl><dt>Generative AI for students</dt><dd>${b.gen}</dd><dt>Adaptive lab software</dt><dd>${b.ad}</dd><dt>Teacher use</dt><dd>${b.t}</dd></dl></div>`).join('');
+
+const CM=[
+ {id:'1.1',o:1,t:'Rules and shared language',own:'School Quality Committee chair and the Technology Department',
+  y:['Partner-versus-shortcut taxonomy and three role statements by Dec 15. Every Grade 6–12 assignment states an AUP scale level (0–4) from January. Tool list v1 and the school’s privacy review by Jan 31.','80% of sampled assignments state a level (proposed). AUP revised at the spring review. Tool list refreshed every six months.','90% of sampled assignments state a level (proposed). Reviewed against two years of data and any MINERD guidance.'],
+  ask:'What would help you state a scale level on every assignment without extra work?'},
+ {id:'1.2',o:1,t:'Teacher capacity and coaching',own:'Instructional Leadership Team',
+  y:['Cascade session for all Grade 6–12 teachers (Feb–Mar 2027) and foundational AI PD led by the CS and ed-tech team. K–5 briefing on the scope and the AUP. AI look-for piloted in two grade bands.','80% complete advanced PD. 60% complete one AI-aligned visit and one coaching cycle. AI-use field piloted in the reflection log.','100% complete advanced PD and two visits. Reflection log in use school-wide. Teacher-led communities of practice.'],
+  ask:'What PD format would actually change your practice? What could you teach a colleague?'},
+ {id:'1.3',o:1,t:'AI literacy in the curriculum',own:'Curriculum Coordinators with Department Heads and the CS team',
+  y:['Draft Grade 6–12 AI literacy scope and sequence to the SQC by June, built on the existing K–8 CS curriculum. Vertical gap baseline (Grades 6–8 into 9–12).','Scope and sequence approved. Co-creation task in 30% of redesigned units. Shared repository with 15 or more units.','Gap closure verified in 75% of areas. Co-creation task in 70% of core units (proposed). Scope and sequence v2.0 published.'],
+  ask:'Where in your subject would an AI-human co-creation task fit naturally?'},
+ {id:'1.4',o:1,t:'Ethics, integrity and community trust',own:'Dean of Students with the Technology Department; the Academic Integrity Committee runs sampling',
+  y:['AI Honor Council (students, staff, parents) formed by April. Student-friendly version of the use scale. Baseline sample of disclosures and AI chat links in June. Family touchpoints at Hour of Code and Celebration Week, with a trust survey.','AUP revisions adopted. First annual AI Ethics Report. Disclosure audit in one grade band. Family forums each semester.','80% of students follow the disclosure and citation rules across Grades 6–12. The Council proposes policy refinements. Family trust sustained.'],
+  ask:'What questions do families ask you about AI? How could you help build trust?'},
+ {id:'2.1',o:2,t:'Level UP in middle school',own:'Middle School Principal with the Scheduling Coordinator; the computer teacher and SuccessMaker proctor deliver',
+  y:['Level UP in Grade 7: two 40-minute sessions per cycle. Option B order: Stations 1–8 and 22–38 now, AI stations 9–21 move to Grade 8. Fall 2026 MAP baseline with a fixed watch list and individual plans. Grade 8 readiness confirmed by Mar 31.','Grade 8 operational. Flexible grouping. Pooled Grades 6–8 lowest-subgroup share meeting projected growth up 5 points (proposed).','Dynamic scheduling by individual need. Lowest-subgroup growth up 10 points (proposed). Cohort comparison published.'],
+  ask:'How could your class or role reinforce what students do in Level UP?'},
+ {id:'2.2',o:2,t:'Lab inquiry redesign (K–8)',own:'Curriculum Coordinator with the computer teacher and SuccessMaker proctor',
+  y:['Facilitator inquiry series under way. Full K–6 lab audit, with tasks prioritised using the student challenge survey. Grade 7 reaches about Station 30 by June.','Redesign under way. This Grade 7 cohort completes Stations 31–38 and the AI stations in Grade 8, beside the CS AI/ML unit. Peer observation among facilitators.','All identified tasks redesigned. Students reach free inquiry. K–5 tasks use inquiry without generative AI. Facilitators mentor new staff.'],
+  ask:'Which lab tasks feel like drill? What would make them real inquiry?'},
+ {id:'2.3',o:2,t:'Transition data and outcomes',own:'Data Coordinator with the Division Principals',
+  y:['Baseline gap reports for the Grade 6→7 and 7→8 transitions in math and ELA, plus Grade 1.','Cohort growth tracked separately for math and ELA. Intervention adjustments documented.','An aligned K–8 transition data system running. Longitudinal trends published.'],
+  ask:'What do you notice when students arrive in or leave your grade? What data would help you?'},
+ {id:'2.4',o:2,t:'Engagement and fidelity monitoring',own:'Data or Quality Lead',
+  y:['ELEOT Digital Learning baseline by teacher and division (Nov 2026). Challenge items in the student survey. Lab success checks tracked monthly. Non-AI digital problem-solving tasks for Spanish, Early Childhood and Elementary.','Digital Learning up 0.3 in every division below 3.0 (proposed). Student challenge survey improves.','No division below 3.0. 80% of students report feeling appropriately challenged.'],
+  ask:'What digital problem-solving task without generative AI could you try in your class?'}];
+const OBJ={1:['Objective 1','Implement a K–12 AI literacy progression'],2:['Objective 2','Expand learning in AI-powered learning environments (K–8)']};
+$('#objs').innerHTML=[1,2].map(o=>`<div class="obj"><h3>${OBJ[o][0]}: ${OBJ[o][1]}</h3><p>${o==1?'Shared rules, teacher capacity, curriculum and trust.':'Labs, transition data and engagement, aimed at middle school math and ELA.'}</p>${CM.filter(c=>c.o==o).map(c=>`<details class="cm"><summary><span class="id">${c.id}</span><span class="t">${c.t}<span class="o">Owner: ${c.own}</span></span><span class="plus" aria-hidden="true">+</span></summary><div class="body"><div class="yrs">${c.y.map((x,i)=>`<div><b>Year ${i+1}${i==0?' · to June 2027':i==1?' · 2027–28':' · 2028–29'}</b>${x}</div>`).join('')}</div><p class="ask">${c.ask}</p><button class="btn ghost" data-add="${c.id}">Add input on ${c.id}</button></div></details>`).join('')}</div>`).join('');
+
+const DL=[['Spanish',1.73],['Early Childhood',1.86],['Elementary',2.47],['High School',3.54]];
+$('#dl').innerHTML=DL.map(([n,v])=>`<div class="row"><span>${n}</span><div class="track"><div class="fill ${v<3?'lo':''}" style="width:${v/4*100}%"></div><div class="goal" style="left:75%"></div></div><span class="v">${v.toFixed(2)}</span></div>`).join('');
+
+const TL=[['Dec 15','Taxonomy and role statements final. AI look-for and AI-use field added to Theme 1 tools. Family note at Hour of Code. Semester 2 Level UP sessions decided.'],['Jan 2027','Every Grade 6–12 assignment states a scale level. Tool list v1 and privacy review done by Jan 31.'],['Feb–Mar','Cascade and foundational AI PD for Grades 6–12; K–5 briefing. Scope-and-sequence mapping and the K–6 lab audit begin. Honor Council recruitment.'],['Mar 31','Grade 8 readiness check: seats, schedule, staffing. Board decisions on costs.'],['Apr–May','Honor Council formed. AI look-for piloted. Trust survey at Celebration Week. Workload pulse.'],['June','AUP review. Scope and sequence draft to the SQC. Year 2 targets reset from the baselines.']];
+$('#tl').innerHTML=TL.map(([d,t])=>`<li><b>${d}</b><span>${t}</span></li>`).join('');
+
+/* CHECK */
+const QZ=[
+ {q:'A Grade 3 teacher lets students ask a chatbot questions during science.',a:false,e:'Under the plan, K–5 students do not use generative AI; teachers may demonstrate. The AUP wording is being aligned to this in June 2027.'},
+ {q:'A Grade 7 student works on SuccessMaker during Level UP.',a:true,e:'SuccessMaker is adaptive lab software, not generative AI. It continues in the labs.'},
+ {q:'A Grade 7 student does Level UP Station 12, practising prompt refinement.',a:false,e:'Option B moves the AI stations (9 to 21) to Grade 8, beside the CS AI/ML unit. Grade 7 does Stations 1–8 and 22–38.'},
+ {q:'From January, a Grade 10 assignment can leave AI use unstated.',a:false,e:'Every Grade 6–12 assignment states a level on the AUP’s 0–4 Generative AI Acceptable Use Scale, checked on a sample.'},
+ {q:'Theme 2 adds a separate AI reflection log that teachers must submit.',a:false,e:'No new recurring requirement. An AI-use field joins the existing Theme 1 reflection log.'},
+ {q:'Rising referrals for unauthorized AI use in Year 1 mean the plan is failing.',a:false,e:'Referrals are expected to rise first as rules get clearer. They are tracked per 1,000 assignments together with the disclosure rate.'}];
+const qs=QZ.map(()=>null);
+const drawQ=()=>{
+ $('#quiz').innerHTML=QZ.map((x,i)=>{const s=qs[i];const cls=s==null?'':(s===x.a?'right':'wrong');
+  return `<div class="q ${cls}"><p>${x.q}</p><div class="ch">${[true,false].map(v=>`<button class="btn ${s===v?'':'ghost'}" data-q="${i}" data-v="${v}" aria-pressed="${s===v}">${v?'Allowed':'Not allowed'}</button>`).join('')}</div>${s==null?'':`<div class="ans"><strong>${s===x.a?'Right.':'Not quite.'} ${x.a?'Allowed.':'Not allowed.'}</strong>${x.e}</div>`}</div>`}).join('');
+ $('#score').textContent=`${qs.filter((s,i)=>s===QZ[i].a).length} of ${QZ.length}`;
+};
+drawQ();
+$('#quiz').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;qs[+b.dataset.q]=b.dataset.v==='true';drawQ();});
+
+/* CONTRIBUTE */
+const KINDS=[['contribute','I can contribute','How my role helps this succeed'],['concern','Concern or risk','What could get in the way'],['missing','Missing task','Something the plan should add'],['question','Question','What I need clarified']];
+const KL=Object.fromEntries(KINDS.map(k=>[k[0],k[1]]));
+const ROLES=['Teacher, Early Childhood','Teacher, Elementary','Teacher, Middle School','Teacher, High School','Spanish teacher','Specialist (CS, lab, arts, PE, library)','Counselor or student support','Instructional coach or coordinator','Leadership','Operations and support staff'];
+const PROMPTS={'Teacher':'Which commitment changes your planning? What would make it easy to state an AI level on every assignment?','Spanish':'Digital Learning is lowest in Spanish. What non-AI digital task could raise it?','Specialist':'How could your space reinforce inquiry, digital citizenship or Level UP?','Counselor':'How might AI rules affect integrity cases and student wellbeing? What support do students need?','Instructional':'Which Theme 1 tool needs the AI look-for or AI-use field first? What would coaching need?','Leadership':'Which owner needs support or time? Which deadline is at risk?','Operations':'What do families ask at the front desk? What devices, accounts or scheduling issues do you foresee?'};
+$('#f-c').innerHTML=`<option value="all">The plan overall</option>`+CM.map(c=>`<option value="${c.id}">${c.id} ${c.t}</option>`).join('');
+$('#kinds').innerHTML=KINDS.map((k,i)=>`<label><input type="radio" name="kind" value="${k[0]}" ${i?'':'checked'}><span>${k[1]}<small>${k[2]}</small></span></label>`).join('');
+$('#f-r').innerHTML=`<option value="">Choose your role</option>`+ROLES.map(r=>`<option>${r}</option>`).join('');
+const drawPrompts=()=>{const r=$('#f-r').value;const keys=Object.keys(PROMPTS).filter(k=>!r||r.startsWith(k));const ks=keys.length?keys:Object.keys(PROMPTS);
+ $('#prompts').innerHTML=ks.map(k=>`<li>${!r?`<strong>${k}:</strong> `:''}${PROMPTS[k]}</li>`).join('')+(r?`<li>${CM.find(c=>c.id===$('#f-c').value)?.ask||'What would make you feel invested in this plan?'}</li>`:'');};
+drawPrompts();
+$('#f-r').addEventListener('change',drawPrompts);$('#f-c').addEventListener('change',drawPrompts);
+try{const n=localStorage.getItem('t2name'),r=localStorage.getItem('t2role');if(n)$('#f-n').value=n;if(r){$('#f-r').value=r;drawPrompts();}}catch(e){}
+
+/* ROUTING */
+const VIEWS=['explore','check','contribute','wall','facilitator'];
+const show=v=>{if(!VIEWS.includes(v))v='explore';document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));document.querySelectorAll('[data-go]').forEach(a=>{if(a.dataset.go===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});};
+const route=()=>show(location.hash.slice(1));
+window.addEventListener('hashchange',()=>{route();const n=document.querySelector('nav.steps');if(window.scrollY>n.offsetTop)window.scrollTo(0,n.offsetTop);});route();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;$('#f-c').value=b.dataset.add;drawPrompts();location.hash='contribute';});
+
+/* LIVE DATA */
+let db=null,user=null,uid=null,canEdit=false,posts=[],votes=[],fC='all',fK='all',sort='top';
+const MAXV=3;
+const myVotes=()=>votes.filter(v=>v.by===uid);
+const drawWall=()=>{
+ const vc={};votes.forEach(v=>vc[v.post]=(vc[v.post]||0)+1);
+ const mine=new Set(myVotes().map(v=>v.post));
+ $('#navcount').textContent=posts.length?`(${posts.length})`:'';
+ $('#dotsleft').textContent=uid?`${MAXV-mine.size} of ${MAXV} +1s left`:'';
+ const ids=['all',...CM.map(c=>c.id)];const max=Math.max(1,...ids.map(id=>posts.filter(p=>p.c===id).length));
+ $('#counts').innerHTML=ids.map(id=>{const ps=posts.filter(p=>p.c===id);const segs=KINDS.map(k=>{const n=ps.filter(p=>p.kind===k[0]).length;return n?`<div class="seg k-${k[0]}" style="width:${n/max*100}%"></div>`:''}).join('');
+  return `<button class="row" data-fc="${id}" aria-pressed="${fC===id}" style="${fC!=='all'&&fC!==id?'opacity:.45':''}"><span class="id">${id==='all'?'Plan':id}</span><div class="track">${segs}</div><span class="v">${ps.length}</span></button>`}).join('')+(fC!=='all'?`<button class="chip" data-fc="all" style="margin-top:8px">Show all commitments</button>`:'');
+ $('#legend').innerHTML=KINDS.map(k=>`<span><i class="k-${k[0]}"></i>${k[1]}</span>`).join('');
+ $('#kchips').innerHTML=[['all','All kinds'],...KINDS].map(k=>`<button class="chip" data-fk="${k[0]}" aria-pressed="${fK===k[0]}">${k[1]}</button>`).join('');
+ let list=posts.filter(p=>(fC==='all'||p.c===fC)&&(fK==='all'||p.kind===fK));
+ list.sort((a,b)=>sort==='top'?((vc[b.id]||0)-(vc[a.id]||0)||b.ts-a.ts):b.ts-a.ts);
+ if(!db){$('#posts').innerHTML=`<div class="empty">Connecting to the wall…</div>`;return;}
+ if(!list.length){$('#posts').innerHTML=`<div class="empty">${posts.length?'No posts match this filter yet.':'No posts yet. Be the first: go to step 3 and add your input.'}</div>`;return;}
+ $('#posts').innerHTML=list.map(p=>{const cm=CM.find(c=>c.id===p.c);const n=vc[p.id]||0;const on=mine.has(p.id);
+  return `<article class="post kc-${esc(p.kind)}"><div class="h"><span>${esc(KL[p.kind]||'Input')}</span><span>${esc(cm?cm.id+' '+cm.t:'The plan overall')}</span></div><div class="tx">${esc(p.text)}</div><div class="f"><span>${esc([p.name,p.role].filter(Boolean).join(' · ')||'Staff member')}</span><span>${(p.by===uid||canEdit)?`<button class="del" data-del="${esc(p.id)}">Remove</button>`:''}<button class="vote" data-vote="${esc(p.id)}" aria-pressed="${on}" ${uid&&(on||mine.size<MAXV)?'':'disabled'}>+1 ${n||''}</button></span></div></article>`}).join('');
+};
+drawWall();
+document.addEventListener('click',async e=>{
+ const fc=e.target.closest('[data-fc]');if(fc){fC=fC===fc.dataset.fc&&fc.dataset.fc!=='all'?'all':fc.dataset.fc;drawWall();return;}
+ const fk=e.target.closest('[data-fk]');if(fk){fK=fk.dataset.fk;drawWall();return;}
+ const so=e.target.closest('[data-sort]');if(so){sort=so.dataset.sort;document.querySelectorAll('[data-sort]').forEach(b=>b.setAttribute('aria-pressed',b===so));drawWall();return;}
+ const vb=e.target.closest('[data-vote]');if(vb&&db&&uid){vb.disabled=true;const ref=db.doc(`votes/${vb.dataset.vote}__${uid}`);
+  try{if(vb.getAttribute('aria-pressed')==='true')await ref.delete();else await ref.set({post:vb.dataset.vote,by:uid});}catch(err){$('#w-st').textContent='That +1 did not save. Check the connection and try again.';$('#w-st').className='status err';}drawWall();return;}
+ const db2=e.target.closest('[data-del]');if(db2&&db){if(db2.dataset.sure!=='1'){db2.dataset.sure='1';db2.textContent='Tap again to remove';return;}
+  try{await db.doc(`posts/${db2.dataset.del}`).delete();}catch(err){$('#w-st').textContent='Could not remove that post.';$('#w-st').className='status err';}}
+});
+
+$('#f').addEventListener('submit',async e=>{
+ e.preventDefault();const st=$('#f-st');
+ const text=$('#f-t').value.trim(),role=$('#f-r').value,name=$('#f-n').value.trim(),kind=(document.querySelector('[name=kind]:checked')||{}).value,c=$('#f-c').value;
+ if(!text){st.textContent='Write your input first.';st.className='status err';$('#f-t').focus();return;}
+ if(!role){st.textContent='Choose your role so owners know where input comes from.';st.className='status err';$('#f-r').focus();return;}
+ if(!db){st.textContent='Still connecting to the wall. Try again in a moment.';st.className='status err';return;}
+ $('#f-s').disabled=true;st.textContent='Posting…';st.className='status';
+ try{await db.collection('posts').add({c,kind,text,role,name,by:uid||'',ts:Date.now()});
+  try{localStorage.setItem('t2name',name);localStorage.setItem('t2role',role);}catch(x){}
+  $('#f-t').value='';st.innerHTML='Posted. Add another, or <a href="#wall">see the wall</a>.';st.className='status ok';
+ }catch(err){st.textContent='Could not post. Check the connection and try again, or tell the facilitator.';st.className='status err';}
+ $('#f-s').disabled=false;
+});
+
+/* EXPORT */
+$('#exp').addEventListener('click',()=>{
+ const vc={};votes.forEach(v=>vc[v.post]=(vc[v.post]||0)+1);
+ const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
+ const rows=[['Commitment','Kind','Input','Role','Name','Plus ones','Posted'],...posts.map(p=>[p.c==='all'?'Plan overall':p.c,KL[p.kind]||p.kind,p.text,p.role,p.name,vc[p.id]||0,new Date(p.ts).toLocaleString()])];
+ const blob=new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Theme 2 station input.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+});
+
+/* DEMO STORE: same calls as Firestore, saved in this browser only */
+const DemoDB=()=>{
+ const K='t2demo';let data;try{data=JSON.parse(localStorage.getItem(K))||{};}catch(e){data={};}
+ const subs={};const save=()=>{try{localStorage.setItem(K,JSON.stringify(data));}catch(e){}};
+ const snap=col=>({metadata:{fromCache:false},docs:Object.entries(data[col]||{}).map(([id,d])=>({id,data:()=>d}))});
+ const emit=col=>(subs[col]||[]).forEach(f=>f(snap(col)));
+ const ref=(col,id)=>({set:async d=>{(data[col]=data[col]||{})[id]=d;save();emit(col);},delete:async()=>{if(data[col])delete data[col][id];save();emit(col);}});
+ window.addEventListener('storage',e=>{if(e.key===K){try{data=JSON.parse(e.newValue)||{};}catch(x){}Object.keys(subs).forEach(emit);}});
+ return {doc:p=>{const [c,id]=p.split('/');return ref(c,id);},
+  collection:c=>({add:async d=>{const id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);await ref(c,id).set(d);return {id};},
+   onSnapshot:(f)=>{(subs[c]=subs[c]||[]).push(f);setTimeout(()=>f(snap(c)),0);return()=>{};}})};
+};
+const loadScript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);});
+
+(async()=>{
+ const w=$('#w-st');const cfg=window.FIREBASE_CONFIG;
+ let d;
+ if(cfg&&cfg.apiKey){
+  try{
+   const v='10.12.2',base=`https://www.gstatic.com/firebasejs/${v}/`;
+   await loadScript(base+'firebase-app-compat.js');
+   await Promise.all([loadScript(base+'firebase-auth-compat.js'),loadScript(base+'firebase-firestore-compat.js')]);
+   firebase.initializeApp(cfg);
+   const cred=await firebase.auth().signInAnonymously();
+   uid=cred.user.uid;d=firebase.firestore();
+  }catch(e){w.textContent='Could not connect to the live wall. Check the Firebase setup in config.js.';w.className='status err';console.error(e);return;}
+ }else{
+  d=DemoDB();$('#demo').hidden=false;
+  try{uid=localStorage.getItem('t2uid')||('demo-'+Math.random().toString(36).slice(2,10));localStorage.setItem('t2uid',uid);}catch(e){uid='demo-'+Math.random().toString(36).slice(2,10);}
+ }
+ db=d;
+ const t=setTimeout(()=>{w.textContent='The wall is slow to load. It will update when the connection returns.';w.className='status err';},10000);
+ const fail=e=>{clearTimeout(t);w.textContent='The wall could not be loaded.';w.className='status err';console.error(e);};
+ db.collection('posts').onSnapshot(s=>{if(!s.metadata.fromCache){clearTimeout(t);w.textContent='';}posts=s.docs.map(x=>({id:x.id,...x.data()}));drawWall();},fail);
+ db.collection('votes').onSnapshot(s=>{votes=s.docs.map(x=>({id:x.id,...x.data()}));drawWall();},()=>{});
+})();
+}
+</script>
+</body>
+</html>
